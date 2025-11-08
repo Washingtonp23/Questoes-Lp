@@ -1,0 +1,534 @@
+//==================================================================
+// 1) Par ou Ímpar (decisão básica)
+//==================================================================
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Exercicio1 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        try {
+            System.out.print("Digite um número inteiro: ");
+            int numero = scanner.nextInt();
+
+            if (numero % 2 == 0) {
+                System.out.println("Par");
+            } else {
+                System.out.println("Ímpar");
+            }
+
+        } catch (InputMismatchException e) {
+            System.out.println("Erro: Entrada inválida. Você deve digitar um número inteiro.");
+        }
+
+        scanner.close();
+    }
+}
+
+
+//==================================================================
+// 2) Calculadora Simples (switch)
+//==================================================================
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Exercicio2 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        try {
+            System.out.print("Digite o primeiro valor: ");
+            double num1 = scanner.nextDouble();
+
+            System.out.print("Digite a operação (+, -, *, /): ");
+            char operacao = scanner.next().charAt(0);
+
+            System.out.print("Digite o segundo valor: ");
+            double num2 = scanner.nextDouble();
+
+            double resultado = 0;
+            boolean erro = false;
+
+            switch (operacao) {
+                case '+':
+                    resultado = num1 + num2;
+                    break;
+                case '-':
+                    resultado = num1 - num2;
+                    break;
+                case '*':
+                    resultado = num1 * num2;
+                    break;
+                case '/':
+                    if (num2 == 0) {
+                        System.out.println("Erro: Divisão por zero não é permitida.");
+                        erro = true;
+                    } else {
+                        resultado = num1 / num2;
+                    }
+                    break;
+                default:
+                    System.out.println("Erro: Operação inválida. Use +, -, * ou /.");
+                    erro = true;
+            }
+
+            if (!erro) {
+                System.out.printf("Resultado: %.2f %c %.2f = %.2f\n", num1, operacao, num2, resultado);
+            }
+
+        } catch (InputMismatchException e) {
+            System.out.println("Erro: Entrada inválida. Certifique-se de digitar números.");
+        }
+
+        scanner.close();
+    }
+}
+
+
+//==================================================================
+// 3) Máximo de Três (função)
+//==================================================================
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Exercicio3 {
+
+    public static int max3(int a, int b, int c) {
+        return Math.max(a, Math.max(b, c));
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        try {
+            System.out.print("Digite o primeiro inteiro (a): ");
+            int a = scanner.nextInt();
+            System.out.print("Digite o segundo inteiro (b): ");
+            int b = scanner.nextInt();
+            System.out.print("Digite o terceiro inteiro (c): ");
+            int c = scanner.nextInt();
+
+            int maior = max3(a, b, c);
+
+            System.out.println("O maior número é: " + maior);
+
+        } catch (InputMismatchException e) {
+            System.out.println("Erro: Entrada inválida. Digite apenas números inteiros.");
+        }
+
+        scanner.close();
+    }
+}
+
+
+//==================================================================
+// 4) Fatorial Iterativo (for)
+//==================================================================
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Exercicio4 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        try {
+            System.out.print("Digite um inteiro n (entre 0 e 20): ");
+            int n = scanner.nextInt();
+
+            if (n < 0 || n > 20) {
+                System.out.println("Erro: O número deve estar no intervalo de 0 a 20.");
+            } else {
+                long fatorial = 1;
+
+                if (n == 0) {
+                    fatorial = 1;
+                } else {
+                    for (int i = 1; i <= n; i++) {
+                        fatorial = fatorial * i;
+                    }
+                }
+
+                System.out.println(n + "! = " + fatorial);
+            }
+
+        } catch (InputMismatchException e) {
+            System.out.println("Erro: Entrada inválida. Digite apenas um número inteiro.");
+        }
+
+        scanner.close();
+    }
+}
+
+
+//==================================================================
+// 5) Fibonacci (while)
+//==================================================================
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Exercicio5 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        try {
+            System.out.print("Digite o número de termos de Fibonacci (n >= 1): ");
+            int n = scanner.nextInt();
+
+            if (n < 1) {
+                System.out.println("Erro: O número de termos deve ser 1 ou maior.");
+            } else {
+                System.out.println("Os " + n + " primeiros termos de Fibonacci são:");
+                
+                long a = 0;
+                long b = 1;
+                int contador = 0;
+
+                while (contador < n) {
+                    System.out.print(a + " ");
+
+                    long proximo = a + b;
+                    a = b;
+                    b = proximo;
+                    
+                    contador++;
+                }
+                System.out.println();
+            }
+
+        } catch (InputMismatchException e) {
+            System.out.println("Erro: Entrada inválida. Digite apenas um número inteiro.");
+        }
+
+        scanner.close();
+    }
+}
+
+
+//==================================================================
+// 6) Soma e Média de Vetor
+//==================================================================
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Exercicio6 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        try {
+            System.out.print("Quantos números (N) você quer digitar (1-100)? ");
+            int n = scanner.nextInt();
+
+            if (n < 1 || n > 100) {
+                System.out.println("Erro: N deve estar entre 1 e 100.");
+            } else {
+                double[] vetor = new double[n];
+
+                for (int i = 0; i < n; i++) {
+                    System.out.print("Digite o " + (i + 1) + "º número: ");
+                    vetor[i] = scanner.nextDouble();
+                }
+
+                double soma = 0;
+                double min = vetor[0];
+                double max = vetor[0];
+
+                for (double valor : vetor) {
+                    soma += valor;
+
+                    if (valor < min) {
+                        min = valor;
+                    }
+                    if (valor > max) {
+                        max = valor;
+                    }
+                }
+
+                double media = soma / n;
+
+                System.out.println("--- Resultados ---");
+                System.out.printf("Soma: %.2f\n", soma);
+                System.out.printf("Média: %.2f\n", media);
+                System.out.printf("Mínimo: %.2f\n", min);
+                System.out.printf("Máximo: %.2f\n", max);
+            }
+
+        } catch (InputMismatchException e) {
+            System.out.println("Erro: Entrada inválida.");
+        }
+
+        scanner.close();
+    }
+}
+
+
+//==================================================================
+// 7) Contagem de Ocorrências
+//==================================================================
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Exercicio7 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        try {
+            System.out.print("Quantos inteiros (N) você quer digitar? ");
+            int n = scanner.nextInt();
+            
+            if (n <= 0) {
+                System.out.println("O número de elementos deve ser positivo.");
+                scanner.close();
+                return;
+            }
+
+            int[] vetor = new int[n];
+
+            System.out.println("Digite os " + n + " inteiros:");
+            for (int i = 0; i < n; i++) {
+                vetor[i] = scanner.nextInt();
+            }
+
+            System.out.print("Digite o valor alvo (x) para buscar: ");
+            int x = scanner.nextInt();
+
+            int ocorrencias = 0;
+            for (int i = 0; i < vetor.length; i++) {
+                if (vetor[i] == x) {
+                    ocorrencias++;
+                }
+            }
+
+            System.out.println("O valor " + x + " ocorre " + ocorrencias + " vez(es) no vetor.");
+
+        } catch (InputMismatchException e) {
+            System.out.println("Erro: Entrada inválida. Digite apenas números inteiros.");
+        }
+
+        scanner.close();
+    }
+}
+
+
+//==================================================================
+// 8) Ordenação por Seleção (Selection Sort)
+//==================================================================
+import java.util.Arrays;
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Exercicio8 {
+
+    public static void selectionSort(int[] v) {
+        if (v == null || v.length < 2) {
+            return;
+        }
+
+        int n = v.length;
+
+        for (int i = 0; i < n - 1; i++) {
+            int indiceMenor = i;
+            for (int j = i + 1; j < n; j++) {
+                if (v[j] < v[indiceMenor]) {
+                    indiceMenor = j;
+                }
+            }
+
+            int temp = v[indiceMenor];
+            v[indiceMenor] = v[i];
+            v[i] = temp;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        try {
+            System.out.print("Quantos inteiros (N) no vetor? ");
+            int n = scanner.nextInt();
+            int[] vetor = new int[n];
+
+            System.out.println("Digite os " + n + " inteiros:");
+            for (int i = 0; i < n; i++) {
+                vetor[i] = scanner.nextInt();
+            }
+
+            System.out.println("Vetor antes: " + Arrays.toString(vetor));
+            
+            selectionSort(vetor);
+
+            System.out.println("Vetor depois: " + Arrays.toString(vetor));
+
+        } catch (InputMismatchException e) {
+            System.out.println("Erro: Entrada inválida.");
+        }
+
+        scanner.close();
+    }
+}
+
+
+//==================================================================
+// 9) Busca Binária
+//==================================================================
+import java.util.Arrays;
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Exercicio9 {
+
+    public static int buscaBinaria(int[] v, int x) {
+        int ini = 0;
+        int fim = v.length - 1;
+
+        while (ini <= fim) {
+            int meio = ini + (fim - ini) / 2;
+
+            if (v[meio] == x) {
+                return meio;
+            } else if (v[meio] < x) {
+                ini = meio + 1;
+            } else {
+                fim = meio - 1;
+            }
+        }
+        
+        return -1;
+    }
+
+    public static void main(String[] args) {
+        int[] vetorOrdenado = { 10, 20, 30, 40, 50, 60, 70, 80, 90 };
+
+        System.out.println("Vetor de teste: " + Arrays.toString(vetorOrdenado));
+        
+        Scanner scanner = new Scanner(System.in);
+        try {
+            System.out.print("Digite o valor (x) para buscar: ");
+            int x = scanner.nextInt();
+
+            int indice = buscaBinaria(vetorOrdenado, x);
+
+            if (indice != -1) {
+                System.out.println("Elemento " + x + " encontrado no índice: " + indice);
+            } else {
+                System.out.println("Elemento " + x + " não encontrado no vetor.");
+            }
+            
+            System.out.println("Testando busca por 10 (primeiro): " + buscaBinaria(vetorOrdenado, 10));
+            System.out.println("Testando busca por 90 (último): " + buscaBinaria(vetorOrdenado, 90));
+
+        } catch (InputMismatchException e) {
+            System.out.println("Erro: Entrada inválida.");
+        }
+        scanner.close();
+    }
+}
+
+
+//==================================================================
+// 10) Menu Interativo com Lista de Números
+//==================================================================
+import java.util.ArrayList;
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Exercicio10 {
+
+    private static Scanner scanner = new Scanner(System.in);
+    private static ArrayList<Integer> lista = new ArrayList<>();
+
+    public static void main(String[] args) {
+        int opcao;
+
+        do {
+            exibirMenu();
+            opcao = lerOpcao();
+
+            if (opcao == -1) {
+                System.out.println("Erro: Digite um número válido.");
+                continue;
+            }
+
+            switch (opcao) {
+                case 1:
+                    inserir();
+                    break;
+                case 2:
+                    listar();
+                    break;
+                case 3:
+                    somar();
+                    break;
+                case 4:
+                    limpar();
+                    break;
+                case 0:
+                    System.out.println("Saindo do programa...");
+                    break;
+                default:
+                    System.out.println("Opção inválida. Tente novamente.");
+            }
+
+        } while (opcao != 0);
+
+        scanner.close();
+    }
+
+    private static void exibirMenu() {
+        System.out.println("\n--- Menu Lista de Números ---");
+        System.out.println("(1) Inserir número na lista");
+        System.out.println("(2) Listar números");
+        System.out.println("(3) Somar números");
+        System.out.println("(4) Limpar lista");
+        System.out.println("(0) Sair");
+        System.out.print("Escolha sua opção: ");
+    }
+
+    private static int lerOpcao() {
+        try {
+            int opcao = scanner.nextInt();
+            return opcao;
+        } catch (InputMismatchException e) {
+            scanner.next();
+            return -1;
+        }
+    }
+
+    private static void inserir() {
+        try {
+            System.out.print("Digite o número para inserir: ");
+            int num = scanner.nextInt();
+            lista.add(num);
+            System.out.println(num + " inserido com sucesso.");
+        } catch (InputMismatchException e) {
+            System.out.println("Erro: Digite um inteiro válido.");
+            scanner.next();
+        }
+    }
+
+    private static void listar() {
+        if (lista.isEmpty()) {
+            System.out.println("A lista está vazia.");
+        } else {
+            System.out.println("Números na lista:");
+            System.out.println(lista.toString());
+        }
+    }
+
+    private static void somar() {
+        if (lista.isEmpty()) {
+            System.out.println("A lista está vazia. Soma = 0.");
+        } else {
+            long soma = 0;
+            for (int num : lista) {
+                soma += num;
+            }
+            System.out.println("A soma de todos os números é: " + soma);
+        }
+    }
+
+    private static void limpar() {
+        lista.clear();
+        System.out.println("Lista limpa com sucesso.");
+    }
+}
